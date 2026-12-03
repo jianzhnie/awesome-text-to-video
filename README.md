@@ -344,6 +344,8 @@ For detailed inference configs, LoRA fine-tuning, and ComfyUI workflows, see eac
 - **LTX-2.3: Native 4K Video + Audio Generation** — Lightricks (March 2026) [[Project](https://github.com/Lightricks/LTX-Video)]
 - **Motion-aware generative frame interpolation (MoG)** - SCIS 2026, Guozhen Zhang et al. [[Paper](https://link.springer.com/article/10.1007/s11432-025-4920-3)] [[arXiv](https://arxiv.org/abs/2501.03699)] [[Code](https://github.com/MCG-NJU/MoG-VFI)]
   - Image-conditioned generative interpolation between two boundary frames using intermediate-flow-guided latent/feature injection and selective spatial-layer fine-tuning.
+- **On-Policy Codec Distillation for Efficient All-in-One Video Generation (CodecOPSD)**, Boyang Wang et al. [[Paper](https://arxiv.org/abs/2611.31184)] [[Code](https://github.com/Kiteretsu77/CodecOPSD)] [[Project](https://kiteretsu77.github.io/CodecOPSD_website/)]
+  - Efficient all-in-one video and image generation: a video codec prunes the redundant condition tokens (reference images, reference videos, control videos), and a small LoRA trained via on-policy self-distillation keeps the model following every condition. Released for MiniMax-H3 Ref2VA and MiniMax-H3-Image.
 
 ### 2025
 
