@@ -136,6 +136,7 @@ Key trends:
 | 🎬 **ClickPop** | ClickPop | AI filmmaking with a consistent cast | Varies by model | AI directing for scripts, shots, editing and scoring; consistent-character workflows and shot-level camera, lens and movement controls | [clickpop.ai](https://clickpop.ai) |
 | 🐾 **Talking Pet App** | Talking Pet App | Talking or singing pet videos from one photo | 720p, up to 30 s | Upload a pet photo, then type the words, record or upload audio, or pick a song; the mouth is lip-synced to the sound; optional 9:16, no watermark; paid, from $4.99 per video, no free tier | [talkingpetapp.com](https://talkingpetapp.com/) |
 | 🎭 **Dawnwood** | Dawnwood | AI vertical short drama series | 1080p, 9:16 | Novel, script or idea to a series: cast locked once, storyboarded shot groups, finished episodes with voices and music and the same characters across episodes; dubbing into 16 languages; remote MCP server and CLI; 250 free credits, no card | [dawnwood.ai](https://dawnwood.ai/) |
+| 🛍️ **TinTin Video Ads** | TinTin | Product video ads for e-commerce sellers | 720p, 9:16, 10 or 15 s | 1 to 4 product photos to a vertical ad with a person on camera and lip-synced dialogue (English, Mandarin, Spanish); UGC selfie demo and mini-drama reversal formats; product kept true to the photos; editable AI storyboard; MP4 plus SRT captions; first ad free as a 5 s 480p watermarked preview | [tintin-x.com/video-ads](https://tintin-x.com/video-ads) |
 
 #### Discontinued / Historical
 
