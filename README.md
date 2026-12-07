@@ -247,6 +247,7 @@ Key trends:
 | **iArt** | Creates motion graphics videos from a text prompt, such as logo animations, kinetic typography and explainers; refine them through chat edits and export MP4. Free to start. | [iart.ai](https://www.iart.ai/) |
 | **PennyCompute** | Prepaid pay-per-job video API: MiniMax H3 text-to-video and image-to-video (MP4 with stereo sound: 4–10 s at 480p or 4–5 s at 768p; $0.025 for a 5 s 480p fast clip), plus FFmpeg jobs to stitch, caption, transcode and mix the clips ($0.0075 per HD output minute). Submit a job, then poll or use a webhook; a free estimate endpoint, and failed, cancelled or expired jobs are not charged. H3 capacity is limited, so clips can queue. | [pennycompute.com](https://pennycompute.com/ai-video-generation-api) · [docs](https://pennycompute.com/docs) |
 | **Apidly Cloud** | Managed GPU servers with a ready-made ComfyUI template for running open video models in the browser, billed by the second from prepaid credit. | [apidly.com](https://apidly.com/) |
+| **Wery** | Multi-agent creative workspace coordinating script/storyboard planning, image generation, multi-model video creation (Seedance 2.5, Kling, Veo, Runway), editing, and music inside one shared project context and asset library; free tier and paid plans. Companion standalone video utilities (AI Video Extender, Video to Anime, Subtitle Remover, 4K Upscaler) live on WeryAI. | [wery.ai](https://www.wery.ai/en) · [weryai.com](https://www.weryai.com/ai-video-extender) · [2026 Comparison](https://www.wery.ai/en/blogs/reviews/best-ai-image-video-generators-2026) |
 
 ---
 
@@ -454,6 +455,7 @@ For detailed inference configs, LoRA fine-tuning, and ComfyUI workflows, see eac
 | **BRITE** | Reliable T2V evaluation on implausible scenarios | [arXiv:2605.00873](https://arxiv.org/abs/2605.00873) |
 | **VideoEval** | Low-cost evaluation of video foundation models | [VideoEval](https://github.com/FlagOpen/FlagEval/tree/master/video) |
 | **VideoScore2** | Think-before-you-score reward model / metric for generated video: visual quality, T2V alignment & physical consistency with chain-of-thought (ships VideoScore-Bench-v2) | [Paper](https://arxiv.org/abs/2509.22799) · [Code](https://github.com/TIGER-AI-Lab/VideoScore2) |
+| **Awesome AI Video & Image Benchmarks (2026)** | 50 standardized cross-model prompts (JSON/CSV/Markdown), model spec matrix, and 5-axis rubric for evaluating Seedance 2.5, Kling 4.0, Veo 3.1, Niji 8, and GPT Image 2.5 | [WeryAI-Developer/awesome-ai-video-benchmarks](https://github.com/WeryAI-Developer/awesome-ai-video-benchmarks) |
 
 ---
 
