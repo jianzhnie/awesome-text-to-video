@@ -1,5 +1,5 @@
 <div align="center">
-  
+
 ![Text-to-Video Banner](https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&auto=format&fit=crop)
 
 # Awesome-Text-To-Video [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
