@@ -22,9 +22,10 @@ import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit, urlunsplit, unquote_plus
 
 # ---- 什么算"硬性问题" ------------------------------------------------------
-# 绝不该被合并进 curated 清单的追踪/联盟/归因参数:它们暗示付费收录,并泄露 referrer 数据。
+# 绝不该被合并进 curated 清单的追踪/联盟/归因参数:它们用于流量归因，不单独证明付费收录。
 TRACKING_RE = re.compile(
     r'[?&](utm_[a-z_]+|ref|aff|affiliate|referrer|source|fbclid|gclid|mc_cid|mc_eid|'
     r'_hsenc|_hsmi|yclid|igshid|si|spm)='r'|listing-wave',
@@ -35,7 +36,7 @@ TRACKING_RE = re.compile(
 URL_RE = re.compile(r'https?://[^\s\)\]\}\(<>"\'`,;]+')
 
 # 列表类 PR 允许改动的文件;其余都值得人工看一眼。
-DOC_OK_RE = re.compile(r'(^README|\.md$|\.mdx$|\.rst$|\.txt$)', re.IGNORECASE)
+DOC_OK_RE = re.compile(r'\.(md|mdx|rst|txt)$', re.IGNORECASE)
 
 BROWSER_UA = (
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
@@ -49,31 +50,30 @@ SOFT_CODES = {401, 403, 405, 429}  # 被反爬拦截 / 限流:无法下结论
 # 打印剥离追踪参数后的等价 URL,方便直接复制粘贴修复。
 def strip_tracking(url: str) -> str:
     """返回去掉追踪查询参数的 url(保留真实参数)。"""
-    if '?' not in url:
-        return url
-    base, _, query = url.partition('?')
+    parts = urlsplit(url)
     kept = []
-    for part in query.split('&'):
+    for part in parts.query.split('&'):
         if not part:
             continue
-        key = part.split('=', 1)[0].lower()
-        if TRACKING_RE.match('?' + part):
-            continue
-        if key in {'ref', 'aff', 'affiliate', 'referrer', 'source', 'fbclid',
-                   'gclid', 'mc_cid', 'mc_eid', '_hsenc', '_hsmi', 'yclid',
-                   'igshid', 'si', 'spm'} or key.startswith('utm_'):
+        key = unquote_plus(part.split('=', 1)[0]).lower()
+        if key.startswith('utm_') or key in {
+            'ref', 'aff', 'affiliate', 'referrer', 'source', 'fbclid', 'gclid',
+            'mc_cid', 'mc_eid', '_hsenc', '_hsmi', 'yclid', 'igshid', 'si', 'spm',
+        }:
             continue
         kept.append(part)
-    return base + ('?' + '&'.join(kept) if kept else '')
+    return urlunsplit(parts._replace(query='&'.join(kept)))
 
 
 def run(cmd: list[str]) -> str:
-    """执行命令,返回 stdout;任何失败都返回空串。"""
+    """读取失败必须显式传播，不能伪装成空的成功结果。"""
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-        return proc.stdout if proc.returncode == 0 else ''
-    except (subprocess.TimeoutExpired, OSError):
-        return ''
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        raise RuntimeError(f'{cmd[0]} 执行失败: {exc}') from exc
+    if proc.returncode:
+        raise RuntimeError(proc.stderr.strip() or f'{cmd[0]} 退出 {proc.returncode}')
+    return proc.stdout
 
 
 def added_urls(diff: str) -> list[str]:
@@ -119,12 +119,14 @@ def check_url(url: str) -> tuple[str, str]:
     except (subprocess.TimeoutExpired, OSError):
         return 'unknown', '000'
 
+    if proc.returncode != 0:
+        return 'unknown', code
     if code in {str(c) for c in OK_CODES}:
         return 'ok', code
     if code in {str(c) for c in SOFT_CODES}:
         return 'soft', code
     if code == '000':
-        return 'dead', code
+        return 'unknown', code
     if code in ('404', '410'):
         return 'dead', code
     return 'unknown', code
@@ -133,10 +135,13 @@ def check_url(url: str) -> tuple[str, str]:
 def scan_pr(repo: str, pr: dict, do_link_check: bool) -> dict:
     """收集单个 PR 的全部硬性检查结果。"""
     num = pr['number']
-    diff = run(['gh', 'pr', 'diff', str(num), '--repo', repo])
 
     result = {
         'number': num,
+        'head_sha': pr.get('headRefOid'),
+        'mergeable': pr['mergeable'],
+        'link_check_performed': do_link_check,
+        'errors': [],
         'title': pr['title'],
         'author': pr['author']['login'],
         'draft': pr['isDraft'],
@@ -151,19 +156,26 @@ def scan_pr(repo: str, pr: dict, do_link_check: bool) -> dict:
         'non_doc_files': [],
     }
 
-    if not diff:
-        result['links'].append({'url': '(无法获取 diff)', 'verdict': 'unknown', 'code': '?'})
+    try:
+        diff = run(['gh', 'pr', 'diff', str(num), '--repo', repo])
+        # 独立文件列表覆盖二进制文件和重命名；不能只依赖文本 diff 头。
+        files = run(['gh', 'api', f'repos/{repo}/pulls/{num}/files',
+                     '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)']).splitlines()
+        if not diff or not files:
+            raise RuntimeError('diff 或文件列表为空，无法完成审查')
+    except (RuntimeError, ValueError) as exc:
+        result['errors'].append(str(exc))
         return result
 
     urls = added_urls(diff)
 
     # 追踪参数
     for u in urls:
-        if TRACKING_RE.search(u):
+        if strip_tracking(u) != u or TRACKING_RE.search(u):
             result['tracking'].append({'url': u, 'clean': strip_tracking(u)})
 
     # 非文档文件
-    for f in touched_files(diff):
+    for f in files:
         if not DOC_OK_RE.search(f):
             result['non_doc_files'].append(f)
 
@@ -209,7 +221,7 @@ def render_table(prs: list[dict]) -> str:
 
         cross = 'fork' if p['isCrossRepository'] else '同库'
         can_modify = '可推' if p.get('maintainerCanModify') else '不可推'
-        state = ','.join(flags) if flags else '干净'
+        state = ','.join(flags) if flags else '可合并'
         lines.append(
             f"{pad(p['number'], 4, '>')}  {pad(state, 12)} "
             f"{pad(p['author']['login'], 22)} {pad(cross + '/' + can_modify, 10)} "
@@ -236,35 +248,48 @@ def main() -> int:
     if not args.repo:
         ap.error('必须提供 --repo(或使用 --table)')
 
-    fields = ('number,title,author,isDraft,mergeable,mergeStateStatus,'
+    if args.limit < 1 or (args.pr is not None and args.pr < 1):
+        ap.error('--limit 和 --pr 必须为正整数')
+
+    fields = ('number,title,author,isDraft,mergeable,mergeStateStatus,headRefOid,state,'
               'headRefName,headRepositoryOwner,headRepository,isCrossRepository,'
               'maintainerCanModify')
-    raw = run(['gh', 'pr', 'list', '--repo', args.repo, '--state', 'open',
-               '--limit', str(args.limit), '--json', fields])
-    if not raw:
-        print(f'错误:无法列出 {args.repo} 的 PR(gh 是否已认证?)', file=sys.stderr)
+    try:
+        if args.pr:
+            pr = json.loads(run(['gh', 'pr', 'view', str(args.pr), '--repo', args.repo,
+                                 '--json', fields]))
+            if pr['state'] != 'OPEN':
+                raise RuntimeError(f'PR #{args.pr} 不是 open 状态')
+            prs = [pr]
+        else:
+            prs = json.loads(run(['gh', 'pr', 'list', '--repo', args.repo, '--state', 'open',
+                                  '--limit', str(args.limit), '--json', fields]))
+    except (RuntimeError, ValueError) as exc:
+        print(f'错误: {exc}', file=sys.stderr)
         return 1
 
-    prs = json.loads(raw)
-    if args.pr:
-        prs = [p for p in prs if p['number'] == args.pr]
-        if not prs:
-            print(f'错误:PR #{args.pr} 不是 open 状态', file=sys.stderr)
-            return 1
-
     if not prs:
-        print(f'{args.repo} 没有 open PR。')
+        print('[]' if args.json else f'{args.repo} 没有 open PR。')
         return 0
+
+    if not args.json:
+        print(render_table(prs))
 
     results = [scan_pr(args.repo, p, not args.no_link_check) for p in prs]
 
     if args.json:
         print(json.dumps(results, indent=2))
-        return 0
+        return 1 if any(r['errors'] for r in results) else 0
 
     for r in results:
         print()
         print(f"── PR #{r['number']} — {r['title']} (@{r['author']}) " + '─' * 8)
+        for error in r['errors']:
+            print(f'   ✗ 读取失败: {error}')
+        if not r['link_check_performed']:
+            print('   ? 链接检查已跳过')
+        if r['mergeable'] == 'UNKNOWN':
+            print('   ? GitHub 尚未计算合并状态')
         if r['draft']:
             print('   ⚠ DRAFT — 合并前先标记为 ready for review')
         if r['conflicting']:
@@ -302,9 +327,11 @@ def main() -> int:
     # 汇总,让调用方一眼看到哪些需要做决定。
     n_clean = sum(
         1 for r in results
-        if not r['tracking'] and not r['non_doc_files'] and not r['draft']
+        if not r['errors'] and r['link_check_performed']
+        and r['mergeable'] == 'MERGEABLE'
+        and not r['tracking'] and not r['non_doc_files'] and not r['draft']
         and not r['conflicting']
-        and not any(l['verdict'] == 'dead' for l in r['links'])
+        and all(l['verdict'] == 'ok' for l in r['links'])
     )
     print()
     print('═' * 63)
@@ -312,7 +339,7 @@ def main() -> int:
     print(' 合并前仍须逐项人工核对:官方 vs 代理站、重复条目、付费收录、')
     print(' 参数真实性、章节归属。')
     print('═' * 63)
-    return 0
+    return 1 if any(r['errors'] for r in results) else 0
 
 
 if __name__ == '__main__':
