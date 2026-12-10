@@ -84,6 +84,7 @@ Key trends:
 | 🏢 **Colossyan** | Colossyan | Corporate training / e-learning | 1080p | SCORM export, branching quizzes, dual-avatar scenes | [colossyan.com](https://www.colossyan.com/) |
 | ⚡ **Elai.io** | Elai | Document-to-video automation | 1080p | URL/PPTX-to-video, 100+ languages, ~1.5 min rendering | [elai.io](https://elai.io/) |
 | 🖼️ **D-ID** | D-ID | Talking photos / short outreach | 1080p | Animate any photo, live streaming API, cheapest entry | [d-id.com](https://www.d-id.com/) |
+| 🗣️ **TalkPix** | TalkPix | Talking photos / pay-as-you-go | 1080p | Photo + script or own audio to lip-synced video, pets & objects, REST API + MCP, one-time credit packs (no subscription) | [talkpix.ai](https://www.talkpix.ai/) |
 | 📺 **Hour One** | Hour One | Enterprise presentations | 1080p | Broadcast-ready virtual presenters, clean UI | [hourone.ai](https://hourone.ai/) |
 | 🧑‍🏫 **Vidnoz AI** | Vidnoz | Budget avatar videos / training | 1080p | Cheap avatar generation, multilingual voiceovers | [vidnoz.com](https://www.vidnoz.com/) |
 | 🎨 **Steve.AI** | Steve.AI | Animated explainer videos | 4K | Multiple animation styles, character library | [steve.ai](https://www.steve.ai/) |
