@@ -98,6 +98,7 @@ Key trends:
 | 🎬 **YumCut** | YumCut | Self-hosted vertical shorts | 9:16 | Script, voice, visuals, captions, and automation API | [yumcut.com](https://yumcut.com/) · [GitHub](https://github.com/IgorShadurin/app.yumcut.com) |
 | 🎩 **Magic Hour** | Magic Hour | Multi-format creative suite | 1080p | Face swap, talking photos, headshots, clothes swapper | [magichour.ai](https://magichour.ai/) |
 | 🛒 **Creatify** | Creatify | UGC-style ad generation | 1080p | E-commerce focused, ad performance tracking | [creatify.ai](https://creatify.ai/) |
+| **JenVid** | JenVid | AI image, video and lip sync studio/API | Varies by model | Seedance, Kling and Wan; prepaid credits, exact price before generation; MCP server + developer API | [jenvid.com](https://jenvid.com)  |
 | 🎞️ **Vivideo** | Vivideo | Model-agnostic short-video creation | Varies | Unified access to multiple T2V/I2V models, synced audio, text- and image-to-video | [vivideo.ai](https://vivideo.ai) |
 | 🎞️ **cv.cm/v (Cloud Clipboard AI Studio)** | Cloud Clipboard | Seedance-based video workflows | Varies | Queue-free Seedance 2.0, image generation, canvas, and short-drama agent | [cv.cm/v](https://cv.cm/v) |
 | 🎞️ **Pixo** | Pixo | Story-driven / storyboard-to-film | Varies | Story idea → storyboard → scene-by-scene generation → finished video, agent-assisted editing | [pixo.video](https://pixo.video/) |
