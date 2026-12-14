@@ -140,6 +140,7 @@ Key trends:
 | 💬 **Kleo AI** | Kleo AI | Creating video, pictures, voice and music by chat | 1080p clips (5–15 s); narrated films up to 5 min in 4K | Describe the shot in chat and Kleo proposes the model (Seedance 2.5, Kling 4.0, Wan 3.0, Nano Banana Pro) and settings with the exact credit price before anything runs; remote MCP server for Claude, ChatGPT and Cursor; free starter credits where available, then packs from EUR 5 | [kleooai.com](https://kleooai.com) |
 | 🎭 **Imagera** | Imagera | Consistent characters across shots | Varies | Saved Character IDs keep one face or product identical across clips, AI Director plans multi-shot videos, many T2V/I2V models plus voice and music in one studio (paid) | [imagera.ai](https://imagera.ai) |
 | **AlphaDrama** | AlphaDrama | AI vertical short drama series | 9:16 | Story or script to a vertical short drama series with the same locked characters across episodes; one-click Autopilot; 9 native languages; Seedance 2.5 30 s for $2.50-$3.33; plans from $19/mo (checked Dec 2026) | [getalphadrama.com](https://www.getalphadrama.com) |
+| 🎭 **ActLike AI** | ActLike AI | Putting yourself into a trend clip from one photo | 480p / 720p | Replaces the person in a trend clip or your own short video with a character from one photo; keeps the original motion, camera and sound; web studio plus iOS/Android apps; consent required for any face used; paid one-time credit packs from $3.49, failed videos refunded | [actlikeai.video](https://actlikeai.video) |
 
 #### Discontinued / Historical
 
