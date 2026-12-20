@@ -273,6 +273,7 @@ Key trends:
 | **Kelyx AI Video Prompt Generator** | Builds a prompt and a negative prompt for one short clip from menus: the action, a look, the framing, one camera move, light and mood, for Sora, Runway, Kling, Veo and similar tools. Runs in the browser with templates (no AI model is called); free, no sign-up, no limit. | [kelyxai.com/tools/ai-video-prompt-generator](https://kelyxai.com/tools/ai-video-prompt-generator) |
 | **HyperFrames** | HeyGen's open-source (Apache-2.0) framework for making video with AI agents: Claude Code, Codex or Cursor writes the video as HTML, CSS and JavaScript from a text prompt, and the CLI renders it to MP4 in headless Chrome. Also edits your own footage (captions, transcript cuts, titles and motion graphics). | [github.com/heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · [hyperframes.heygen.com](https://hyperframes.heygen.com) |
 | **Santa Says** | Turns a child's first name and one real thing they did this year into a short AI video of Santa saying it, with spoken audio in English, French, German, Italian or Spanish. The script is free to read and edit before a one-time payment; no subscription, account or photos. | [personalizedsantavideo.io](https://personalizedsantavideo.io/) |
+| **Awesome HappyWan Prompts** | Prompts for Alibaba's HappyWan video model (up to 45 s with native audio), each shown next to the finished clip and credited to its author; CC BY 4.0. | [github.com/genspark-ai/awesome-happywan-prompts](https://github.com/genspark-ai/awesome-happywan-prompts) |
 
 ---
 
