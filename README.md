@@ -273,6 +273,7 @@ Key trends:
 | **Kelyx AI Video Prompt Generator** | Builds a prompt and a negative prompt for one short clip from menus: the action, a look, the framing, one camera move, light and mood, for Sora, Runway, Kling, Veo and similar tools. Runs in the browser with templates (no AI model is called); free, no sign-up, no limit. | [kelyxai.com/tools/ai-video-prompt-generator](https://kelyxai.com/tools/ai-video-prompt-generator) |
 | **HyperFrames** | HeyGen's open-source (Apache-2.0) framework for making video with AI agents: Claude Code, Codex or Cursor writes the video as HTML, CSS and JavaScript from a text prompt, and the CLI renders it to MP4 in headless Chrome. Also edits your own footage (captions, transcript cuts, titles and motion graphics). | [github.com/heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · [hyperframes.heygen.com](https://hyperframes.heygen.com) |
 | **Santa Says** | Turns a child's first name and one real thing they did this year into a short AI video of Santa saying it, with spoken audio in English, French, German, Italian or Spanish. The script is free to read and edit before a one-time payment; no subscription, account or photos. | [personalizedsantavideo.io](https://personalizedsantavideo.io/) |
+| **Maestro by Ace Data Cloud** | Turns a brief and optional authorized references into a narrated, captioned video draft, with a separate status query and revisions linked to the source task. Uses a metered API. | [Maestro production guide](https://docs.acedata.cloud/en/guides/maestro/maestro_videos) |
 
 ---
 
