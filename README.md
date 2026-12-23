@@ -281,6 +281,7 @@ Key trends:
 | **Maestro by Ace Data Cloud** | Turns a brief and optional authorized references into a narrated, captioned video draft, with a separate status query and revisions linked to the source task. Uses a metered API. | [Maestro production guide](https://docs.acedata.cloud/en/guides/maestro/maestro_videos) |
 | **Awesome HappyWan Prompts** | HappyWan video prompts paired with generated clips and links to the original authors. The repository uses CC BY 4.0. Individual prompts and media belong to their creators. | [github.com/genspark-ai/awesome-happywan-prompts](https://github.com/genspark-ai/awesome-happywan-prompts) |
 | **APIPool** | Pay-as-you-go API for video models including Muse Video 2.0, Seedance 2.6, Kling and Veo. Jobs run as asynchronous tasks: submit, poll the task ID, then download. Failed generations are not charged. | [Muse Video 2.0](https://app.apipool.dev/models/muse-video-2) · [Seedance 2.6 720p vs 4K test](https://app.apipool.dev/blog/seedance-2-6-api-4k-vs-720p-review) |
+| **HiAPI** | Unified pay-as-you-go multimodal API serving 150+ video, image, audio, and text models behind one API key — including Seedance 2.6 / 2.5 / 2.0-mini, Kling 4.5, Veo 3.1, HappyWan, PixVerse V7, and MiniMax H3. Includes an online Playground and a hosted Remote MCP server for AI agents. | [hiapi.ai](https://hiapi.ai) · [Docs](https://hiapi.ai/en/docs) · [MCP Server](https://hiapi.ai/en/mcp-server) |
 
 ---
 
