@@ -404,6 +404,8 @@ For detailed inference configs, LoRA fine-tuning, and ComfyUI workflows, see eac
 - **ARLON: Boosting Diffusion Transformers with Autoregressive Models for Long Video Generation** [[Paper](https://arxiv.org/abs/2410.20502)]
 - **T2VTextBench: A Human Evaluation Benchmark for Textual Control in Video Generation Models** [[Paper](https://arxiv.org/abs/2505.04946)]
 - **A Survey of AI-Generated Video Evaluation** [[Paper](https://arxiv.org/abs/2410.19884)]
+- **Inference-Time Text-to-Video Alignment with Diffusion Latent Beam Search (DLBS)** - NeurIPS 2025, Yuta Oshima et al. [[Paper](https://arxiv.org/abs/2501.19252)] [[Code](https://github.com/shim0114/T2V-Diffusion-Search)] [[Project](https://sites.google.com/view/t2v-dlbs)]
+  - Searches over diffusion latents at inference time to align text-to-video generation with calibrated rewards, without fine-tuning.
 
 ### 2024
 
