@@ -155,7 +155,8 @@ Key trends:
 | 🎬 **Mind Forge AI** | Mind Forge AI | Text-to-video and image-to-video studio | Varies by model | Compare credit costs before generating with MiniMax H3, Kling, Veo or Seedance. The free browser tool offers one 5-second clip with native audio and no watermark per network per UTC day, subject to shared limits. No signup required for the free tool. | [mindforgeai.app](https://mindforgeai.app/) · [Free Image-to-Video](https://mindforgeai.app/free-image-to-video) · [15-Model Cost Benchmark](https://github.com/cydiz/ai-video-cost-benchmark) |
 | **Bonega.ai** | Clashware Sàrl | Short clips from text or a photo | Standard or 2K, 16:9 or 9:16 | Automatically selects third-party models and can extend generated or uploaded clips. A 5-second standard clip costs 21 credits. Payment is required before generation, with one-time credit packs available. | [bonega.ai](https://bonega.ai/en) · [How it works](https://bonega.ai/en/help/how-bonega-differs) · [Credit table](https://bonega.ai/bonega-video-credits.csv) |
 | **PixGT** | PixGT | E-commerce product imagery and showcase videos | Product suites & short videos | Turns white-background product photos into commercial lifestyle scenes, virtual clothing try-on, model swaps, accessory try-on, and short showcase videos; enterprise Open API and Agent Skill available. | [pixgt.cn](https://www.pixgt.cn) · [GitHub Skills](https://github.com/pixgt-ai/pixgt-skills) |
-| 🎬 **Seeli.ai** | Seeli | Conversational AI video director & product ads | 4K (30s) | 0-credit storyboard script planning, per-shot first-frame approval (~10 credits+, Seedream 5.5 1K), first/end frame locking with Seedance 2.5/2.6 & HappyWan, one-time pay-per-render credits with no subscription | [seeli.ai](https://seeli.ai/ai-video-director) |
+| 🎭 **Genjutsu AI** | Genjutsu AI | Swapping a person or object in an existing video | 480p to 1080p, 4–30 s | Object Swap replaces one person, outfit or object with one from a photo and keeps the rest of the clip; Motion Transfer makes the character in a photo follow the moves in the clip; paid one-time credit packs from $4.99, no subscription; independent product, not affiliated with Higgsfield | [genjutsu.video](https://genjutsu.video/) · [AI character swap](https://genjutsu.video/ai-character-swap) |
+| 🎬 **Seeli.ai** | Seeli | Conversational video planning and product ads | Up to 4K, depending on model | Plan and revise storyboards for free, lock the first frame of a shot and review credit costs before rendering with Seedance or HappyWan. One-time credit packs require no subscription. | [seeli.ai](https://seeli.ai/ai-video-director) |
 
 #### Discontinued / Historical
 
@@ -282,6 +283,7 @@ Key trends:
 | **Maestro by Ace Data Cloud** | Turns a brief and optional authorized references into a narrated, captioned video draft, with a separate status query and revisions linked to the source task. Uses a metered API. | [Maestro production guide](https://docs.acedata.cloud/en/guides/maestro/maestro_videos) |
 | **Awesome HappyWan Prompts** | HappyWan video prompts paired with generated clips and links to the original authors. The repository uses CC BY 4.0. Individual prompts and media belong to their creators. | [github.com/genspark-ai/awesome-happywan-prompts](https://github.com/genspark-ai/awesome-happywan-prompts) |
 | **APIPool** | Pay-as-you-go API for video models including Muse Video 2.0, Seedance 2.6, Kling and Veo. Jobs run as asynchronous tasks: submit, poll the task ID, then download. Failed generations are not charged. | [Muse Video 2.0](https://app.apipool.dev/models/muse-video-2) · [Seedance 2.6 720p vs 4K test](https://app.apipool.dev/blog/seedance-2-6-api-4k-vs-720p-review) |
+| **HiAPI** | Unified pay-as-you-go multimodal API serving 150+ video, image, audio, and text models behind one API key — including Seedance 2.6 / 2.5 / 2.0-mini, Kling 4.5, Veo 3.1, HappyWan, PixVerse V7, and MiniMax H3. Includes an online Playground and a hosted Remote MCP server for AI agents. | [hiapi.ai](https://hiapi.ai) · [Docs](https://hiapi.ai/en/docs) · [MCP Server](https://hiapi.ai/en/mcp-server) |
 
 ---
 
@@ -404,6 +406,8 @@ For detailed inference configs, LoRA fine-tuning, and ComfyUI workflows, see eac
 - **ARLON: Boosting Diffusion Transformers with Autoregressive Models for Long Video Generation** [[Paper](https://arxiv.org/abs/2410.20502)]
 - **T2VTextBench: A Human Evaluation Benchmark for Textual Control in Video Generation Models** [[Paper](https://arxiv.org/abs/2505.04946)]
 - **A Survey of AI-Generated Video Evaluation** [[Paper](https://arxiv.org/abs/2410.19884)]
+- **Inference-Time Text-to-Video Alignment with Diffusion Latent Beam Search (DLBS)** - NeurIPS 2025, Yuta Oshima et al. [[Paper](https://arxiv.org/abs/2501.19252)] [[Code](https://github.com/shim0114/T2V-Diffusion-Search)] [[Project](https://sites.google.com/view/t2v-dlbs)]
+  - Searches over diffusion latents at inference time to align text-to-video generation with calibrated rewards, without fine-tuning.
 
 ### 2024
 
