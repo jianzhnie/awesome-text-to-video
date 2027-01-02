@@ -395,6 +395,8 @@ For detailed inference configs, LoRA fine-tuning, and ComfyUI workflows, see eac
   - Image-conditioned generative interpolation between two boundary frames using intermediate-flow-guided latent/feature injection and selective spatial-layer fine-tuning.
 - **On-Policy Codec Distillation for Efficient All-in-One Video Generation (CodecOPSD)**, Boyang Wang et al. [[Paper](https://arxiv.org/abs/2611.31184)] [[Code](https://github.com/Kiteretsu77/CodecOPSD)] [[Project](https://kiteretsu77.github.io/CodecOPSD_website/)]
   - Efficient all-in-one video and image generation: a video codec prunes the redundant condition tokens (reference images, reference videos, control videos), and a small LoRA trained via on-policy self-distillation keeps the model following every condition. Released for MiniMax-H3 Ref2VA and MiniMax-H3-Image.
+- **MovieRoll: A Systematic Framework for Rolling Out Long-Form Videos**, Yunyang Ge et al. [[Paper](https://arxiv.org/abs/2611.21339)] [[Code](https://github.com/Tencent-Hunyuan/MovieRoll)] [[Project](https://tencent-hunyuan.github.io/MovieRoll/)]
+  - Base-to-distilled streaming framework for minute-scale T2V and I2V video generation with single- and multi-event control, introducing Window-wise Teacher Forcing (WinTF), Hierarchical KV-Cache Compression (HieraKV, up to 78% cache reduction), and Cumulative Long Tuning with DMD (CuLT-DMD).
 
 ### 2025
 
